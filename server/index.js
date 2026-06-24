@@ -8,13 +8,25 @@ const server = http.createServer(app);
 
 const PORT = process.env.PORT || 3001;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+const allowedOrigins = CLIENT_ORIGIN.split(",").map((origin) => origin.trim());
 
-app.use(cors({ origin: CLIENT_ORIGIN }));
+const corsOptions = {
+  origin(origin, callback) {
+    // Allow server-to-server tools and local requests with no browser origin.
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error("Not allowed by CORS"));
+  },
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 const io = new Server(server, {
   cors: {
-    origin: CLIENT_ORIGIN,
+    origin: allowedOrigins,
     methods: ["GET", "POST"],
   },
 });
@@ -34,6 +46,14 @@ function emitQueueUpdate() {
 
 app.get("/api/state", (req, res) => {
   res.json(state);
+});
+
+app.get("/", (req, res) => {
+  res.json({
+    name: "Queue Cure API",
+    status: "ok",
+    stateEndpoint: "/api/state",
+  });
 });
 
 app.post("/api/add-patient", (req, res) => {

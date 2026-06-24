@@ -27,6 +27,7 @@ queue-cure-26/
 |   |-- vite.config.js
 |   `-- package.json
 |-- .gitignore
+|-- DEPLOYMENT.md
 |-- SOCKET_EVENT_DIAGRAM.md
 |-- SUBMISSION_CHECKLIST.md
 |-- THOUGHT_PROCESS.md
@@ -80,6 +81,7 @@ The root URL, `http://localhost:5173`, also provides links to both views.
 This repository includes all written materials needed for submission:
 
 - `README.md` - setup, run instructions, API details, and usage guide
+- `DEPLOYMENT.md` - step-by-step Render deployment guide
 - `SOCKET_EVENT_DIAGRAM.md` - Socket.io flow diagram for live queue updates
 - `THOUGHT_PROCESS.md` - problem, approach, decisions, and improvements
 - `SUBMISSION_CHECKLIST.md` - final portfolio checklist and demo video script
@@ -145,6 +147,8 @@ The backend supports these optional environment variables:
 
 - `PORT`: API port, default `3001`
 - `CLIENT_ORIGIN`: allowed frontend origin, default `http://localhost:5173`
+  - You can allow multiple origins with commas, for example:
+    `http://localhost:5173,https://queue-cure-client.onrender.com`
 
 The frontend supports:
 
@@ -156,6 +160,10 @@ The frontend supports:
 cd client
 npm run build
 ```
+
+## Deployment
+
+See `DEPLOYMENT.md` for the recommended Render deployment flow.
 
 ## Data Storage
 
